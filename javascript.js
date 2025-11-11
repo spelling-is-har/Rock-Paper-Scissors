@@ -1,8 +1,22 @@
-//TODO: Randomly return "Rock", "Paper" or "Scissors"
 let humanScore = 0;
 let computerScore = 0;
 
 const move = ["rock", "paper", "scissors"];
+
+const rockButton = document.querySelector(".rock");
+const paperButton = document.querySelector(".paper");
+const scissorsButton = document.querySelector(".scissors");
+const resultsDiv = document.querySelector(".results");
+
+rockButton.addEventListener("click", (event) =>
+  playRound(0, getComputerChoice())
+);
+paperButton.addEventListener("click", (event) =>
+  playRound(1, getComputerChoice())
+);
+scissorsButton.addEventListener("click", (event) =>
+  playRound(2, getComputerChoice())
+);
 
 function getComputerChoice() {
   //gets random number between 1-3
@@ -30,35 +44,41 @@ function getHumanChoice() {
 function playRound(humanChoice, computerChoice) {
   //Formula for calculating winner of game
   let winner = (3 + humanChoice - computerChoice) % 3;
-  let result = 0;
 
   if (winner === 1) {
     console.log("human wins this round!");
-    return ++result;
+    resultsDiv.textContent = "Human wins this round!";
+    humanScore++;
+    updateScore(humanScore, computerScore);
   } else if (winner === 2) {
     console.log("computer wins this round!");
-    return --result;
+    resultsDiv.textContent = "Computer wins this round!";
+    computerScore++;
+    updateScore(humanScore, computerScore);
   } else {
     console.log("this round was a draw!");
-    return result;
+    resultsDiv.textContent = "This round was a draw!";
   }
 }
 
-function playGame() {
-  let winner = 0;
-  for (let i = 0; i < 5; i++) {
-    winner += playRound(getHumanChoice(), getComputerChoice());
-    console.log("winner score: " + winner);
+function updateScore(humanScore, computerScore) {
+  const humanResult = document.querySelector(".humanScore");
+  const computerResult = document.querySelector(".computerScore");
+
+  if (humanScore === 5) {
+    alert("Human Wins");
+    humanScore = 0;
+    computerScore = 0;
+    resultsDiv.textContent = "Choose your weapon!";
   }
 
-  //evaluate scores to see who wins the game
-  if (winner === 0) {
-    console.log("The game was a draw, why don't you try again!");
-  } else if (winner > 0) {
-    console.log("You win the game!");
-  } else {
-    console.log("Computer wins the game!");
+  if (computerScore === 5) {
+    alert("Computer Wins");
+    humanScore = 0;
+    computerScore = 0;
+    resultsDiv.textContent = "Choose your weapon!";
   }
+
+  computerResult.textContent = computerScore;
+  humanResult.textContent = humanScore;
 }
-
-playGame();
